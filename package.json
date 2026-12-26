@@ -1,0 +1,22 @@
+{
+  "name": "spt-livefleapricedb-5.1",
+  "version": "1.0.0",
+  "description": "SPT live flea price DB updater for 5.1",
+  "main": "src/index.mjs",
+  "scripts": {
+    "fetch": "node src/index.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/DrakiaXYZ/SPT-LiveFleaPriceDB-5.1.git"
+  },
+  "author": "DrakiaXYZ",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/DrakiaXYZ/SPT-LiveFleaPriceDB-5.1/issues"
+  },
+  "homepage": "https://github.com/DrakiaXYZ/SPT-LiveFleaPriceDB-5.1",
+  "dependencies": {
+    "graphql-request": "^6.1.0"
+  }
+}

@@ -1,0 +1,45 @@
+name: LiveFleaPrice Fetcher
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+  schedule:
+    - cron: '0 */6 * * *' # Runs every 6 hours
+
+permissions:
+  contents: write # Create the release and upload its files
+  actions: write  # Re-enable the workflow (keepalive)
+
+concurrency:
+  group: update-prices
+
+jobs:
+  fetch_data:
+    runs-on: ubuntu-slim
+    env:
+      GH_TOKEN: ${{ github.token }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js environment
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - run: npm ci
+      - run: npm run fetch
+
+      # The mod downloads these files from a fixed URL, so the release tag must not change:
+      # https://github.com/DrakiaXYZ/SPT-LiveFleaPriceDB-5.1/releases/download/prices/<file>
+      - name: Publish prices to release
+        run: |
+          gh release view prices >/dev/null 2>&1 || \
+            gh release create prices --title "Latest prices" --notes "Automatically updated flea prices"
+          gh release upload prices prices-regular.json prices-pve.json --clobber
+
+      # GitHub disables scheduled workflows after 60 days without repo activity
+      - name: Keep scheduled workflow enabled
+        run: gh workflow enable main.yml
